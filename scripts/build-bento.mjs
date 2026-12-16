@@ -101,6 +101,22 @@ const TILES = [
     // On the App Store since 2026-10-07. "New release" uses Handlefree's own red.
     badges: [{ text: "New release", accent: "#e82127" }, { image: "appstore-badge.svg", alt: "Download on the App Store" }],
   },
+  {
+    file: "tile-doublespace", size: "wide", icon: "doublespace.png", shortcut: true,
+    unfold: { background: "radial-gradient(ellipse at 79% 0%, #59b2ff, #0b54d1 36%, #082866 65%, #06183e)" },
+    title: "DoubleSpace",
+    tagline: "Press Space to preview. Press it again to copy.",
+    sub: "Full pages · Scrolling panels · Redaction · Searchable PDFs",
+    badges: [{ text: "Coming soon" }, { text: "Safari for Mac", icon: APPLE }],
+  },
+  {
+    file: "tile-doublespace-mobile", size: "large", icon: "doublespace.png",
+    unfold: { background: "radial-gradient(ellipse at 79% 0%, #59b2ff, #0b54d1 36%, #082866 65%, #06183e)" },
+    title: "DoubleSpace",
+    tagline: "Press Space to preview. Press it again to copy.",
+    sub: "⌘ ⇧ S  →  Space  →  Space",
+    badges: [{ text: "Coming soon" }, { text: "Safari for Mac", icon: APPLE }],
+  },
   { file: "tile-sky", size: "large", icon: "skylocation.png", legacyBase: "tile-sky.png" },
   { file: "tile-tok", size: "large", icon: "tokens.png", legacyBase: "tile-tok.png" },
   { file: "tile-mac", size: "large", icon: "mac4breakfast.png", legacyBase: "tile-mac.png" },
@@ -272,8 +288,18 @@ h1{font-size:${S.title}px;font-weight:700;letter-spacing:-.028em;line-height:1.0
   letter-spacing:-.006em;color:rgba(255,255,255,.62)}
 .card.light h1,.card.light .tag{color:#27313d;text-shadow:none}
 .card.light .sub{color:rgba(54,67,82,.66)}
+.capture{position:absolute;right:170px;bottom:32px;width:540px;transform:rotate(-5deg);
+  border-radius:50px;box-shadow:0 24px 68px #00194770}
+.shortcut{position:absolute;left:40%;top:48%;display:flex;align-items:center;gap:26px;
+  font-size:62px;font-weight:500;letter-spacing:-.03em}
+.shortcut kbd{font:600 52px "Helvetica Neue",sans-serif;min-width:239px;text-align:center;
+  border-radius:28px;padding:27px 24px;color:#0b2551;background:linear-gradient(white,#dae8ff);
+  box-shadow:0 10px #9fb6da,0 30px 45px #00155665}
+.shortcut kbd:last-child{background:linear-gradient(#409aff,#0556dc);color:white;
+  box-shadow:inset 0 3px 4px #a5deff,0 10px #043ca1,0 30px 45px #00155665}
 .door-art{position:absolute;right:390px;top:115px;width:530px;height:530px;object-fit:contain;filter:drop-shadow(28px 10px 32px rgba(255,20,38,.23));transform:rotate(-5deg)}
 </style><div class="wrap"><div class="card${wf ? " light" : ""}">${field}
+${t.shortcut ? `<div class="shortcut"><kbd>⌘ ⇧ S</kbd>→<kbd>Space</kbd>→<kbd>Space</kbd></div><img class="capture" alt="" src="data:image/jpeg;base64,${readFileSync(resolve(REPO, "docs/icons/doublespace-preview.jpg")).toString("base64")}">` : ""}
 ${t.doorArt ? `<img class="door-art" alt="" src="data:image/png;base64,${readFileSync(resolve(REPO, 'docs/icons/handlefree-door.png')).toString('base64')}">` : ''}
 <div class="top"><img class="icon" src="data:image/png;base64,${iconData}"><div class="badges">${badges}</div></div>
 <div class="text"><h1>${t.title}</h1><div class="tag">${t.tagline}</div>${t.sub ? `<div class="sub">${t.sub}</div>` : ""}</div>

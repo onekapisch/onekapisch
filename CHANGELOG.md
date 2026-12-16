@@ -1,5 +1,9 @@
 # Profile changelog
 
+## 2026-12-16
+
+- Added a DoubleSpace preview tile, a keyboard walkthrough and the app icon in both profile banners. The tile opens the public guide.
+
 ## 2026-10-09
 
 - README links the Handlefree tile with a ?v= cache key so browsers fetch the new image (bump it whenever the tile is re-rendered).
